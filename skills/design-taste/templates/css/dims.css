@@ -1,0 +1,55 @@
+/* Dimension image: arrows drawn on a cut-out render (references/product-sheet.md section 2).
+   The look of lines, terminators and numbers comes from the detail kit in details.css (link it first).
+   Markup:
+   <figure class="dim-figure product product-box" style="left:..; top:..; height:..px; aspect-ratio:W/H;
+           --dim-top:..; --dim-bottom:..; --dim-left:..; --dim-right:..">   (values from templates/dimbox.py)
+     <img src="trimmed.png" alt="">
+     <div class="dim dim--h"><i></i><span>452</span><i></i></div>
+     <div class="dim dim--w"><i></i><span><span class="dia"></span>661</span><i></i></div>
+   </figure>
+   The image is cropped to the product box with no margin, so the line ends are the measured extremes.
+   Editorial kit (number in a gap of the line) needs js/details.js to measure the gap. */
+.dim-figure { position: absolute; margin: 0; --dim-top: 0; --dim-bottom: 1; --dim-left: 0; --dim-right: 1; --dim-gap: var(--kit-gap, 40px); }
+.dim-figure img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+.dim { position: absolute; color: var(--dim-color, var(--ink)); --gapw: 3em; }
+.dim::before { content: ""; position: absolute; background: var(--dim-color, var(--ink)); }
+.dim--h { left: calc(-1 * var(--dim-gap)); width: 0;
+  top: calc(var(--dim-top) * 100%); bottom: calc((1 - var(--dim-bottom)) * 100%); }
+.dim--h::before { left: 0; top: 0; bottom: 0; width: var(--dim-line, 1.25px); transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(50% - var(--num-break, 0) * var(--gapw) / 2), transparent 0, transparent calc(50% + var(--num-break, 0) * var(--gapw) / 2), #000 0);
+          mask-image: linear-gradient(to bottom, #000 calc(50% - var(--num-break, 0) * var(--gapw) / 2), transparent 0, transparent calc(50% + var(--num-break, 0) * var(--gapw) / 2), #000 0); }
+.dim--w { top: calc(100% + var(--dim-gap)); height: 0;
+  left: calc(var(--dim-left) * 100%); right: calc((1 - var(--dim-right)) * 100%); }
+.dim--w::before { top: 0; left: 0; right: 0; height: var(--dim-line, 1.25px); transform: translateY(-50%);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(50% - var(--num-break, 0) * var(--gapw) / 2), transparent 0, transparent calc(50% + var(--num-break, 0) * var(--gapw) / 2), #000 0);
+          mask-image: linear-gradient(to right, #000 calc(50% - var(--num-break, 0) * var(--gapw) / 2), transparent 0, transparent calc(50% + var(--num-break, 0) * var(--gapw) / 2), #000 0); }
+/* extension stubs (drafting, architect): from the line towards the object, overshooting the line outwards */
+.dim::after { content: ""; position: absolute; border: 0 solid var(--dim-color, var(--ink)); }
+.dim--w::after { left: 0; right: 0; top: calc(-1 * var(--dim-ext, 0px)); height: calc(var(--dim-ext, 0px) + var(--dim-over, 0px));
+  border-left-width: var(--dim-line, 1px); border-right-width: var(--dim-line, 1px);
+  margin: 0 calc(-.5 * var(--dim-line, 1px)); display: var(--dim-ext-display, block); }
+.dim--h::after { top: 0; bottom: 0; left: calc(-1 * var(--dim-over, 0px)); width: calc(var(--dim-ext, 0px) + var(--dim-over, 0px));
+  border-top-width: var(--dim-line, 1px); border-bottom-width: var(--dim-line, 1px);
+  margin: calc(-.5 * var(--dim-line, 1px)) 0; }
+/* terminators: one box per end, shape from the kit's clip path; arrows sit tip-on-end, others centred on the end */
+.dim > i { position: absolute; background: var(--dim-color, var(--ink)); }
+.dim--w > i { top: 0; width: var(--t-hl); height: var(--t-hw); clip-path: var(--t-clip-h); }
+.dim--w > i:first-of-type { left: 0;  transform: translate(var(--t-ox), -50%); }
+.dim--w > i:last-of-type  { right: 0; transform: translate(calc(-1 * var(--t-ox)), -50%) scaleX(var(--t-mirror)); }
+.dim--h > i { left: 0; width: var(--t-vl); height: var(--t-vw); clip-path: var(--t-clip-v); }
+.dim--h > i:first-of-type { top: 0;    transform: translate(-50%, var(--t-ox)); }
+.dim--h > i:last-of-type  { bottom: 0; transform: translate(-50%, calc(-1 * var(--t-ox))) scaleY(var(--t-mirror)); }
+/* numbers: no units on the image; height reads bottom-to-top (ISO: text parallel to the line, read from the right) */
+.dim > span { position: absolute; font-family: var(--num-font, var(--font-sans)); font-weight: var(--num-weight, 400);
+  font-style: var(--num-style, normal); font-size: var(--t-label); line-height: 1; white-space: nowrap; color: var(--ink); }
+.dim--h > span { top: 50%; writing-mode: vertical-rl;
+  left: calc((1 - var(--num-break, 0)) * -14px);
+  transform: translate(calc(-100% + var(--num-break, 0) * 50%), -50%) rotate(180deg); }
+.dim--w > span { left: 50%; top: var(--num-w-top, 16px);
+  transform: translate(-50%, calc(var(--num-break, 0) * -50%)); }
+
+/* ruled label stacks (Muller Van Severen / Flos header): tiny caps label on a rule, value under it; rule from the kit */
+.stack { display: grid; row-gap: 26px; }
+.stack > div { border-top: var(--rule-w, 1px) var(--rule-style, solid) var(--rule-color, var(--rule)); padding-top: 10px; }
+.stack dt { font-family: var(--font-mono); font-size: var(--t-tag); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.stack dd { margin: 6px 0 0; font-size: var(--t-body); line-height: 1.25; }

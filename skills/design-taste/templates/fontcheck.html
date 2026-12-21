@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Font check: open as fontcheck.html?pack=<id>[&family=<id>]. Reports, for each font role of the pack,
+     which family in its stack actually renders (first one found by width comparison), and flags a generic fallback.
+     Run: python fontcheck.py (renders every pack headless and prints a table). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/packs.css">
+<style>body{margin:0} #probe{position:absolute;left:-9999px;top:0;white-space:nowrap}</style>
+</head>
+<body>
+<span id="probe"></span>
+<pre id="out">pending</pre>
+<script>
+const q = new URLSearchParams(location.search);
+document.body.dataset.pack = q.get('pack') || 'quiet-rams';
+if (q.get('family')) document.body.dataset.family = q.get('family');
+const roles = ['--font-display', '--font-sans', '--font-mono', '--font-serif'];
+const generic = ['serif','sans-serif','monospace','ui-monospace','system-ui','cursive'];
+const probe = document.getElementById('probe');
+const TEXT = 'Hamburgefonstiv 0123456789 WMQ@&';
+probe.textContent = TEXT;
+function width(fam){ probe.style.fontFamily = fam; probe.style.fontSize = '72px'; return probe.getBoundingClientRect().width; }
+function available(name){
+  if (generic.includes(name)) return true;
+  return ['monospace','serif','sans-serif'].some(b => width(`"${name}", ${b}`) !== width(b));
+}
+async function run(){
+  const cs = getComputedStyle(document.body);
+  // force every face in every stack to load
+  const stacks = roles.map(r => cs.getPropertyValue(r).trim());
+  const loads = [];
+  stacks.forEach(s => s.split(',').forEach(f => { f = f.trim().replace(/^["']|["']$/g,''); if (!generic.includes(f)) { loads.push(document.fonts.load(`400 72px "${f}"`, TEXT).catch(()=>{})); loads.push(document.fonts.load(`700 72px "${f}"`, TEXT).catch(()=>{})); } }));
+  await Promise.all(loads); await document.fonts.ready;
+  const lines = [];
+  roles.forEach((r, i) => {
+    const fams = stacks[i].split(',').map(f => f.trim().replace(/^["']|["']$/g,'')).filter(Boolean);
+    const used = fams.find(available) || '(none)';
+    const pos = fams.indexOf(used);
+    const kind = generic.includes(used) || ['Arial','Arial Narrow','Georgia','Impact','Courier New','Didot','Helvetica'].includes(used) ? 'SYSTEM' : (pos === 0 ? 'licensed' : 'fallback');
+    lines.push(`${r}\t${used}\t${kind}`);
+  });
+  document.getElementById('out').textContent = 'FONTCHECK\n' + lines.join('\n');
+}
+run();
+</script>
+</body>
+</html>

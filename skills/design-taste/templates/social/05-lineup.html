@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="canvas" content="1080x1440">
+<title>05 lineup — variants</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/packs.css">
+<link rel="stylesheet" href="../css/layouts.css">
+<link rel="stylesheet" href="../css/details.css">
+<style>
+  /* Same camera, same light, equal spacing on one baseline; one product per colourway (3-5). */
+  .title { position: absolute; left: 0; top: 0; width: 80%; }
+  .row { position: absolute; left: 0; right: 0; top: 520px; height: 560px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; align-items: end; }
+  .row .product { position: relative; height: 100%; }
+  .names { position: absolute; left: 0; right: 0; top: 1120px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; }
+  .v2 { --ph-top: #8E918B; --ph-bottom: #4F524D; } .v3 { --ph-top: #D9DBD5; --ph-bottom: #A9ABA4; }
+  .slide-no { position: absolute; right: 0; bottom: 0; }
+</style>
+</head>
+<body class="canvas canvas--social grain" data-pack="quiet-rams">
+  <div class="backdrop"></div>
+  <div class="safe">
+    <div class="title"><h2 class="head">Three finishes, one form.</h2></div>
+    <div class="row">
+      <figure class="product"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+      <figure class="product v2"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+      <figure class="product v3"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+    </div>
+    <div class="names">
+      <p class="tag">Sand</p><p class="tag">Graphite</p><p class="tag">Chalk</p>
+    </div>
+    <p class="meta slide-no">05 / 10</p>
+  </div>
+</body>
+</html>

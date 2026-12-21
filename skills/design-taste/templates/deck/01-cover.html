@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="canvas" content="1920x1080">
+<title>Deck 01 — cover</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/packs.css">
+<link rel="stylesheet" href="../css/layouts.css">
+<link rel="stylesheet" href="../css/details.css">
+<style>
+  /* Deck cover: hero carries the slide; name + one line in the quiet left third; credit stripe at the bottom. */
+  .hero { left: 46%; right: 8%; top: 12%; bottom: 14%; }
+  .title { position: absolute; left: 0; top: 30%; width: 38%; }
+  .title .body { margin-top: 24px; color: var(--ink-2); }
+  .stripe { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body class="canvas canvas--deck grain slide--deck-cover" data-pack="quiet-rams">
+  <div class="backdrop"></div>
+  <figure class="product hero"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+  <div class="safe">
+    <div class="title">
+      <h1 class="hook">Lumen</h1>
+      <p class="body">A desk lamp that dims when you tilt it.</p>
+    </div>
+    <div class="stripe">
+      <p class="meta">Lumen / by Name Surname / 2026</p>
+      <p class="meta">Case study</p>
+    </div>
+  </div>
+</body>
+</html>

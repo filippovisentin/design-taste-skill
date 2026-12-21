@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="canvas" content="1920x1080">
+<title>03 lineup — finishes</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/packs.css">
+<link rel="stylesheet" href="../css/layouts.css">
+<link rel="stylesheet" href="../css/details.css">
+<style>
+  /* Lineup: same camera and light, one baseline, equal spacing; title in the quiet left column, names under each object. */
+  .head-line { position: absolute; left: 0; top: 0; width: 30%; }
+  /* Columns centred at x 820 / 1200 / 1580 (same centres as .name); figures end 50 px above the names. */
+  .v { top: 240px; width: 300px; height: 640px; }
+  .v1 { left: 670px; } .v2 { left: 1050px; } .v3 { left: 1430px; }
+  .name { position: absolute; top: 834px; width: 300px; text-align: center; }
+  .slide-no { position: absolute; right: 0; bottom: 0; }
+</style>
+</head>
+<body class="canvas canvas--deck grain" data-pack="quiet-rams">
+  <div class="backdrop"></div>
+  <!-- Replace each placeholder with <img src="../renders/trimmed/<variant>.png" alt="...">; size .v so every object is the same height (~600 px). -->
+  <figure class="product v v1"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+  <figure class="product v v2" style="--ph-top:#8E918B; --ph-bottom:#4F524D"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+  <figure class="product v v3" style="--ph-top:#D9DBD5; --ph-bottom:#A9ABA4"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+  <div class="safe">
+    <h2 class="head head-line">Three finishes, one form.</h2>
+    <p class="tag name" style="left:574px">Sand</p>
+    <p class="tag name" style="left:954px">Graphite</p>
+    <p class="tag name" style="left:1334px">Chalk</p>
+    <p class="meta slide-no">09 / 12</p>
+  </div>
+</body>
+</html>

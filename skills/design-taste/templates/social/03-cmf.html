@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="canvas" content="1080x1440">
+<title>03 CMF — macro and finishes</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/packs.css">
+<link rel="stylesheet" href="../css/layouts.css">
+<link rel="stylesheet" href="../css/details.css">
+<style>
+  /* Macro fills the top block (detail >= 70% of its frame); three named finishes below; CMF tag row at the bottom. */
+  .macro { position: absolute; left: 0; right: 0; top: 0; height: 640px; overflow: hidden; border-radius: 4px; }
+  .macro .placeholder { width: 160%; height: 200%; margin: -10% 0 0 -20%; border-radius: 22%; }
+  .finishes { position: absolute; left: 0; right: 0; top: 700px; }
+  .finishes .swatch { margin-bottom: 18px; }
+  .finishes .label { margin-bottom: 4px; }
+  .s1 { background: #C9C4BA; } .s2 { background: #8F8D88; } .s3 { background: #DAD8D3; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; }
+</style>
+</head>
+<body class="canvas canvas--social grain" data-pack="quiet-rams">
+  <div class="backdrop"></div>
+  <div class="safe">
+    <!-- Replace with <img src="../renders/macro-edge.png" style="width:100%;height:100%;object-fit:cover"> -->
+    <div class="macro"><div class="placeholder"></div></div>
+    <div class="finishes grid" style="--cols:3">
+      <div><div class="swatch s1"></div><p class="label">Bead-blasted</p><p class="meta">Chosen</p></div>
+      <div><div class="swatch s2"></div><p class="label">Brushed</p><p class="meta">Prototype 2</p></div>
+      <div><div class="swatch s3"></div><p class="label">Polished</p><p class="meta">Rejected: glare</p></div>
+    </div>
+    <div class="foot">
+      <p class="tag cmf-row"><span>Aluminium</span><span>Anodised</span><span>Sand</span></p>
+      <p class="meta">03 / 10</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.bak
+out/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.blend

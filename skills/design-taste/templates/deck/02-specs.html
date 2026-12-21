@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="canvas" content="1920x1080">
+<title>Deck 02 — feasibility and specs</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/packs.css">
+<link rel="stylesheet" href="../css/layouts.css">
+<link rel="stylesheet" href="../css/details.css">
+<style>
+  /* Feasibility slide: exploded or section render on the left 7 columns, key-value specs on a vertical hairline. */
+  .head-line { position: absolute; left: 0; top: 0; width: 60%; }
+  .visual { left: 96px; width: 900px; top: 220px; bottom: 120px; }
+  .specs { position: absolute; left: 62%; top: 140px; right: 0; padding-left: 40px; }
+  .specs .rule-v { left: 0; top: 0; bottom: 0; height: 100%; }
+  .specs dl { display: grid; grid-template-columns: 11em 1fr; row-gap: 22px; font-size: var(--t-body); }
+  .specs dt { font-family: var(--font-mono); font-size: var(--t-tag); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding-top: 8px; }
+  .specs dd { font-variant-numeric: tabular-nums; }
+  .specs dd small { color: var(--ink-2); font-size: .8em; }
+  .slide-no { position: absolute; right: 0; bottom: 0; }
+</style>
+</head>
+<body class="canvas canvas--deck grain" data-pack="quiet-rams">
+  <div class="backdrop"></div>
+  <figure class="product visual"><div class="placeholder"></div><div class="contact-shadow"></div></figure>
+  <div class="safe">
+    <h2 class="head head-line">Four parts, no screws visible.</h2>
+    <div class="specs">
+      <div class="rule-v"></div>
+      <dl>
+        <dt>Size</dt><dd>180<span class="x">×</span>180<span class="x">×</span>420 <small>mm</small></dd>
+        <dt>Weight</dt><dd>1.6 <small>kg</small></dd>
+        <dt>Materials</dt><dd>Aluminium, opal glass</dd>
+        <dt>Process</dt><dd>Die-cast base, spun shade</dd>
+        <dt>Light</dt><dd>LED, 2700 <small>K</small>, 600 <small>lm</small></dd>
+        <dt>Target price</dt><dd>Supplied by the client</dd>
+      </dl>
+    </div>
+    <p class="meta slide-no">11 / 12</p>
+  </div>
+</body>
+</html>

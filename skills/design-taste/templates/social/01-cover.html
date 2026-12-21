@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="canvas" content="1080x1440">
+<title>01 cover — hook</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/packs.css">
+<link rel="stylesheet" href="../css/layouts.css">
+<link rel="stylesheet" href="../css/details.css">
+<style>
+  /* Cover. Editorial hook: object 25-45% of the frame, 50%+ empty, text in the quiet top third.
+     Utility cover (pack says 60-70%, e.g. quiet-rams): size .hero so the object is ~860 px tall (measure the trimmed render). */
+  .title { position: absolute; left: 0; top: 0; width: 70%; }
+  .title .body { margin-top: 28px; color: var(--ink-2); }
+  .hero { left: 22%; right: 22%; top: 560px; height: 680px; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; }
+</style>
+</head>
+<!-- Set data-pack to the chosen style pack. Add class "debug" to see the safe zone. -->
+<body class="canvas canvas--social grain slide--cover" data-pack="quiet-rams">
+  <div class="backdrop"></div>
+  <div class="safe">
+    <div class="title">
+      <h1 class="hook">Lumen</h1>
+      <p class="body">A desk lamp that dims when you tilt it.</p>
+    </div>
+    <div class="foot">
+      <p class="tag cmf-row"><span>Aluminium</span><span>Anodised sand</span></p>
+      <p class="meta">01 / 10</p>
+    </div>
+  </div>
+  <!-- Replace the placeholder with <img src="../renders/hero.png" alt="..."> (transparent PNG, contact shadow kept). -->
+  <figure class="product hero">
+    <div class="placeholder"></div>
+    <div class="contact-shadow"></div>
+  </figure>
+</body>
+</html>

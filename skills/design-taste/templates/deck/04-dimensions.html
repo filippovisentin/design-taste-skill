@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="canvas" content="1920x1080">
+<title>Deck 04 — dimension image and sheet</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/packs.css">
+<link rel="stylesheet" href="../css/layouts.css">
+<link rel="stylesheet" href="../css/details.css">
+<link rel="stylesheet" href="../css/dims.css">
+<script src="../js/details.js"></script>
+<style>
+  /* Dimension image (references/product-sheet.md): cut-out render left with 2 arrows ON the image,
+     name + ruled label stacks right. Replace the placeholder with <img src="trimmed.png"> and paste the
+     style values printed by templates/dimbox.py (aspect-ratio and --dim-*). Numbers come from the model or
+     the user, never from pixels. */
+  .dim-figure { left: 260px; top: 150px; height: 680px; aspect-ratio: 3 / 4; }
+  .dim-figure .placeholder { position: absolute; inset: 0; }
+  .side { position: absolute; left: 1180px; right: var(--margin); top: var(--margin); bottom: var(--margin);
+          display: flex; flex-direction: column; justify-content: space-between; }
+  .side .head { margin: 0 0 12px; }
+  .side .note { margin-top: 28px; }
+</style>
+</head>
+<body class="canvas canvas--deck grain" data-pack="quiet-rams">
+  <div class="backdrop"></div>
+  <figure class="dim-figure product product-box">
+    <div class="placeholder"></div>
+    <div class="dim dim--h"><i></i><span>420</span><i></i></div>
+    <div class="dim dim--w"><i></i><span><span class="dia"></span>180</span><i></i></div>
+  </figure>
+  <div class="side">
+    <div>
+      <h2 class="head">Product name</h2>
+      <p class="meta muted">Designer · 2026 · Table lamp</p>
+    </div>
+    <div>
+      <dl class="stack">
+        <div><dt>Diameter</dt><dd>180<span class="u">mm</span></dd></div>
+        <div><dt>Height</dt><dd>420<span class="u">mm</span></dd></div>
+        <div><dt>Materials</dt><dd>Supplied by the client</dd></div>
+        <div><dt>Light source</dt><dd>Supplied by the client</dd></div>
+      </dl>
+      <p class="meta muted note">All dimensions in mm</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Detail kits: the small things (references/details.md).
+   One kit per pack sets dimension terminators, line weight, number style, the diameter sign weight, units and
+   spec-list rules. Kits are CSS variables, so a kit can also be forced on any element: data-detail="architect".
+   None of our fonts has U+2300 (diameter sign), U+202F (narrow no-break space) or the thin space: a typed ⌀ or
+   U+202F falls back to a system font. So the sign is drawn here (.dia) and number-unit spacing is a margin (.u).
+   Run templates/typeset.py on a slide to convert "Ø 661", "180 x 180 mm", "-5" automatically. */
+
+/* ---------- symbols and number typesetting ---------- */
+.dia {                                    /* diameter sign: circle at ~0.85 cap height, slash 59 deg, stem-matched */
+  display: inline-block; width: .88em; height: .88em; vertical-align: -.09em; margin-right: .1em;
+  background: currentColor;
+  -webkit-mask: var(--dia-mask) center / contain no-repeat; mask: var(--dia-mask) center / contain no-repeat;
+}
+.u   { margin-left: .17em; color: var(--unit-color, inherit); }          /* number-unit gap = narrow no-break space */
+.x   { margin: 0 .14em; }                                                /* 180 × 180: thin space either side */
+.rng { margin: 0 .06em; }
+.dim > span .dia { transform: skewX(var(--dia-skew, 0deg)); }                 /* italic numbers get a sloped sign */                                                /* 2700–3000 K: en dash, almost closed */
+.num, .dim > span, .stack dd, .spec dd { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum", "lnum"; }
+
+:root {
+  --dia-light:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='black' stroke-width='7'/%3E%3Cline x1='22' y1='96' x2='78' y2='4' stroke='black' stroke-width='7'/%3E%3C/svg%3E");
+  --dia-regular: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='33' fill='none' stroke='black' stroke-width='10'/%3E%3Cline x1='22' y1='96' x2='78' y2='4' stroke='black' stroke-width='10'/%3E%3C/svg%3E");
+  --dia-bold:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='black' stroke-width='15'/%3E%3Cline x1='24' y1='96' x2='76' y2='4' stroke='black' stroke-width='15'/%3E%3C/svg%3E");
+}
+
+/* ---------- terminator shapes (clip paths for a box on the line end) ---------- */
+:root {
+  --clip-arrow-h: polygon(0 50%, 100% 0, 100% 100%);           /* tip on the left, mirrored for the other end */
+  --clip-arrow-v: polygon(50% 0, 100% 100%, 0 100%);
+  --clip-dot: circle(50% at 50% 50%);
+}
+
+/* ---------- kit definitions ---------- */
+/* PRECISE: slender ISO closed arrows (15 deg half angle, length ~ 10x line), hairline, sans tabular numbers,
+   units muted. Calm product sheets. */
+[data-detail="precise"][data-detail], [data-pack="quiet-rams"], [data-pack="soft-tech"], [data-pack="translucent-lab"],
+[data-pack="material-study"], [data-pack="industrial-catalogue"] {
+  --dim-line: 1.5px; --dim-color: var(--ink); --dim-ext: 0px; --dim-over: 0px;
+  --t-hl: 15px; --t-hw: 8px; --t-vl: 8px; --t-vw: 15px;          /* box w/h for horizontal and vertical lines */
+  --t-clip-h: var(--clip-arrow-h); --t-clip-v: var(--clip-arrow-v); --t-ox: 0%; --t-mirror: -1;
+  --num-font: var(--font-sans); --num-weight: 400; --num-style: normal; --num-break: 0; --num-w-top: 16px;
+  --dia-mask: var(--dia-regular); --unit-color: var(--ink-2);
+  --rule-w: 1px; --rule-style: solid; --rule-color: var(--rule-strong, var(--rule));
+}
+/* DRAFTING: ISO arrows, extension stubs with overshoot, mono numbers set ABOVE the line (ISO 129), light sign. */
+[data-detail="drafting"][data-detail], [data-pack="blueprint"], [data-pack="cutaway-technical"], [data-pack="retro-futurist-chrome"] {
+  --dim-line: 1px; --dim-color: var(--ink); --dim-ext: 30px; --dim-over: 8px; --kit-gap: 76px;
+  --t-hl: 13px; --t-hw: 7px; --t-vl: 7px; --t-vw: 13px;
+  --t-clip-h: var(--clip-arrow-h); --t-clip-v: var(--clip-arrow-v); --t-ox: 0%; --t-mirror: -1;
+  --num-font: var(--font-mono); --num-weight: 400; --num-style: normal; --num-break: 0; --num-w-top: calc(-1em - 12px);
+  --dia-mask: var(--dia-regular); --unit-color: var(--ink-2);
+  --rule-w: 1px; --rule-style: dotted; --rule-color: var(--rule-strong, var(--rule));
+}
+/* ARCHITECT: 45 deg oblique ticks centred on the ends, stubs that overshoot the line, light numbers. */
+[data-detail="architect"][data-detail], [data-pack="gallery-plinth"], [data-pack="brutal-concrete"], [data-pack="domestic-daylight"],
+[data-pack="archive-catalogue"] {
+  --dim-line: 1px; --dim-color: var(--ink); --dim-ext: 24px; --dim-over: 12px;
+  --t-hl: 16px; --t-hw: 16px; --t-vl: 16px; --t-vw: 16px;
+  --t-clip-h: polygon(0 calc(100% - 2.2px), calc(100% - 2.2px) 0, 100% 0, 100% 2.2px, 2.2px 100%, 0 100%); --t-clip-v: polygon(0 calc(100% - 2.2px), calc(100% - 2.2px) 0, 100% 0, 100% 2.2px, 2.2px 100%, 0 100%); --t-ox: -50%; --t-mirror: 1;
+  --num-font: var(--font-sans); --num-weight: 300; --num-style: normal; --num-break: 0; --num-w-top: 18px;
+  --dia-mask: var(--dia-light); --unit-color: var(--ink-2);
+  --rule-w: 1px; --rule-style: solid; --rule-color: var(--rule);
+}
+/* EDITORIAL: hairline end bars, the number sits IN a gap of the line, display face (serif packs read italic). */
+[data-detail="editorial"][data-detail], [data-pack="surreal-still-life"], [data-pack="shadow-theatre"], [data-pack="midnight-editorial"],
+[data-pack="flash-editorial"], [data-pack="luxury-campaign"] {
+  --dim-line: 1px; --dim-color: var(--ink); --dim-ext: 0px; --dim-over: 0px;
+  --t-hl: 14px; --t-hw: 14px; --t-vl: 14px; --t-vw: 14px;
+  --t-clip-h: polygon(calc(50% - .5px) 0, calc(50% + .5px) 0, calc(50% + .5px) 100%, calc(50% - .5px) 100%); --t-clip-v: polygon(0 calc(50% - .5px), 100% calc(50% - .5px), 100% calc(50% + .5px), 0 calc(50% + .5px)); --t-ox: -50%; --t-mirror: 1;
+  --num-font: var(--font-display); --num-weight: var(--display-weight, 400); --num-style: normal; --num-break: 1; --num-w-top: 0px;
+  --dia-mask: var(--dia-light); --unit-color: var(--ink-2);
+  --rule-w: 0px; --rule-style: solid; --rule-color: transparent;
+}
+[data-pack="luxury-campaign"], [data-pack="midnight-editorial"], [data-detail="editorial-italic"][data-detail] { --num-style: italic; --dia-skew: -11deg; }
+/* GRAPHIC: heavy line, round dot ends (5x line, ISO dot rule), bold display numbers, bold sign. */
+[data-detail="graphic"][data-detail], [data-pack="pop-maximal"], [data-pack="colour-block"], [data-pack="swiss-poster"], [data-pack="kinetic-sport"] {
+  --dim-line: 3px; --dim-color: var(--ink); --dim-ext: 0px; --dim-over: 0px;
+  --t-hl: 15px; --t-hw: 15px; --t-vl: 15px; --t-vw: 15px;
+  --t-clip-h: var(--clip-dot); --t-clip-v: var(--clip-dot); --t-ox: -50%; --t-mirror: 1;
+  --num-font: var(--font-display); --num-weight: 700; --num-style: normal; --num-break: 0; --num-w-top: 20px;
+  --dia-mask: var(--dia-bold); --unit-color: inherit;
+  --rule-w: 3px; --rule-style: solid; --rule-color: var(--ink);
+}
+/* FIELD: bar ends, 2 px line, condensed or mono caps numbers, dashed rules (gear manuals, stencils). */
+[data-detail="field"][data-detail], [data-pack="outdoor-rugged"], [data-pack="neon-night"], [data-pack="cut-and-paste-collage"] {
+  --dim-line: 2px; --dim-color: var(--ink); --dim-ext: 0px; --dim-over: 0px;
+  --t-hl: 18px; --t-hw: 18px; --t-vl: 18px; --t-vw: 18px;
+  --t-clip-h: polygon(calc(50% - 1px) 0, calc(50% + 1px) 0, calc(50% + 1px) 100%, calc(50% - 1px) 100%); --t-clip-v: polygon(0 calc(50% - 1px), 100% calc(50% - 1px), 100% calc(50% + 1px), 0 calc(50% + 1px)); --t-ox: -50%; --t-mirror: 1;
+  --num-font: var(--font-mono); --num-weight: 500; --num-style: normal; --num-break: 0; --num-w-top: 16px;
+  --dia-mask: var(--dia-regular); --unit-color: var(--ink-2);
+  --rule-w: 1px; --rule-style: dashed; --rule-color: var(--rule-strong, var(--rule));
+}
+/* a forced data-detail="..." wins over the pack default: its selector carries the attribute twice (higher specificity) */
